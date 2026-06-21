@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solgt. - Køb og Sælg Brugt Hurtigt</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            color: #1a1a1a;
+            background: #fff;
+            line-height: 1.5;
+        }
+
+        header {
+            background: white;
+            border-bottom: 1px solid #e5e5e5;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #d97706;
+            letter-spacing: -0.5px;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav a {
+            color: #1a1a1a;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            color: #d97706;
+        }
+
+        .btn-announce {
+            background: #d97706;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn-announce:hover {
+            background: #b85e0d;
+        }
+
+        .hero {
+            background: white;
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #d97706;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #b85e0d;
+        }
+
+        .btn-secondary {
+            background: #f3f3f3;
+            color: #1a1a1a;
+            border: 1px solid #ddd;
+        }
+
+        .btn-secondary:hover {
+            background: #e8e8e8;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 0.5rem;
+            max-width: 500px;
+            margin-top: 2rem;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .search-bar button {
+            padding: 0.8rem 1.5rem;
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .categories-section {
+            background: #f9f9f9;
+            padding: 3rem 2rem;
+        }
+
+        .categories {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .category-card {
+            background: white;
+            padding: 1.5rem;
+            border: 1px solid #e5e5e5;
+            border-radius: 4px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .category-card:hover {
+            border-color: #d97706;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .category-icon {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .category-card p {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .listings-section {
+            padding: 3rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .listings-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1.2rem;
+            background: #f3f3f3;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: #d97706;
+            color: white;
+            border-color: #d97706;
+        }
+
+        .listings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .listing-card {
+            background: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 4px;
+            overflow: hidden;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .listing-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-color: #d97706;
+        }
+
+        .listing-image {
+            width: 100%;
+            height: 180px;
+            background: #f3f3f3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #ddd;
+        }
+
+        .listing-content {
+            padding: 1.2rem;
+        }
+
+        .listing-category {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .listing-title {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .listing-price {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #d97706;
+            margin-bottom: 0.8rem;
+        }
+
+        .listing-meta {
+            font-size: 0.85rem;
+            color: #888;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .how-it-works {
+            background: #f9f9f9;
+            padding: 3rem 2rem;
+        }
+
+        .how-it-works-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .step {
+            background: white;
+            padding: 2rem;
+            border-radius: 4px;
+            border: 1px solid #e5e5e5;
+        }
+
+        .step-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #d97706;
+            margin-bottom: 1rem;
+        }
+
+        .step h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .step p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .pricing-calculator {
+            background: white;
+            padding: 3rem 2rem;
+        }
+
+        .calculator {
+            max-width: 500px;
+            margin: 2rem auto 0;
+            background: #f9f9f9;
+            padding: 2rem;
+            border-radius: 4px;
+            border: 1px solid #e5e5e5;
+        }
+
+        .calc-input {
+            margin-bottom: 1.5rem;
+        }
+
+        .calc-input label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .calc-input input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .calc-result {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 4px;
+            border: 2px solid #d97706;
+            margin-top: 1.5rem;
+        }
+
+        .calc-label {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .calc-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1a1a1a;
+        }
+
+        .commission-info {
+            font-size: 0.85rem;
+            color: #888;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .contact-section {
+            background: #f9f9f9;
+            padding: 3rem 2rem;
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 2rem auto 0;
+            background: white;
+            padding: 2rem;
+            border-radius: 4px;
+            border: 1px solid #e5e5e5;
+        }
+
+        .contact-content h3 {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .contact-form input, .contact-form textarea {
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .contact-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: #d97706;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .listings-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+
+            .search-bar {
+                flex-direction: column;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">solgt.</div>
+            <nav>
+                <a onclick="showPage('home')">Hjem</a>
+                <a onclick="showPage('announce')">Anmeld Vare</a>
+                <a onclick="showPage('listings')">Køb & Sælg</a>
+                <a onclick="showPage('how')">Sådan Virker Det</a>
+                <a onclick="showPage('calculator')">Prisberegner</a>
+                <a onclick="showPage('contact')">Kontakt</a>
+            </nav>
+            <button class="btn-announce" onclick="showPage('announce')">Anmeld Din Vare</button>
+        </div>
+    </header>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Sælg dine brugte ting hurtigt og nemt</h1>
+                <p>Solgt. er mellemmand mellem dig og köbere. Vi tager hånd om købeprocessen — du får bare pengene. Ingen gebyr hvis det ikke sælges.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showPage('announce')">Anmeld Din Vare Nu</button>
+                    <button class="btn btn-secondary" onclick="showPage('listings')">Se Aktuelle Varer</button>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Søg efter vare...">
+                    <button>Søg</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="categories-section">
+            <div class="categories">
+                <h2 class="section-title">Populære Kategorier</h2>
+                <div class="categories-grid">
+                    <div class="category-card" onclick="filterListings('Elektronik')">
+                        <div class="category-icon">📱</div>
+                        <p>Elektronik</p>
+                    </div>
+                    <div class="category-card" onclick="filterListings('Møbler')">
+                        <div class="category-icon">🪑</div>
+                        <p>Møbler</p>
+                    </div>
+                    <div class="category-card" onclick="filterListings('Cykler')">
+                        <div class="category-icon">🚴</div>
+                        <p>Cykler</p>
+                    </div>
+                    <div class="category-card" onclick="filterListings('Sport & Fitness')">
+                        <div class="category-icon">⛹️</div>
+                        <p>Sport & Fitness</p>
+                    </div>
+                    <div class="category-card" onclick="filterListings('Bøger & Uddannelse')">
+                        <div class="category-icon">📚</div>
+                        <p>Bøger</p>
+                    </div>
+                    <div class="category-card" onclick="filterListings('Tøj & Sko')">
+                        <div class="category-icon">👕</div>
+                        <p>Tøj & Sko</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="listings-section">
+            <h2 class="section-title">Nyeste Varer</h2>
+            <div id="home-listings" class="listings-grid"></div>
+        </section>
+    </div>
+
+    <!-- ANNOUNCE PAGE -->
+    <div id="announce" class="page">
+        <section class="listings-section">
+            <h2 class="section-title">Anmeld Din Vare</h2>
+            <div style="max-width: 600px; background: #f9f9f9; padding: 2rem; border-radius: 4px; border: 1px solid #e5e5e5;">
+                <form class="contact-form">
+                    <div>
+                        <label>Hvad sælger du?</label>
+                        <input type="text" placeholder="F.eks. 'iPhone 15 Pro, næsten som ny'" required>
+                    </div>
+                    <div>
+                        <label>Kategori</label>
+                        <select style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px; font-size: 1rem;">
+                            <option>Elektronik</option>
+                            <option>Møbler</option>
+                            <option>Cykler</option>
+                            <option>Sport & Fitness</option>
+                            <option>Bøger & Uddannelse</option>
+                            <option>Tøj & Sko</option>
+                            <option>Andet</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Beskrivelse</label>
+                        <textarea placeholder="Beskriv tilstanden, mærker, hvor længe du har haft det..." required></textarea>
+                    </div>
+                    <div>
+                        <label>Ønsket Pris (DKK)</label>
+                        <input type="number" placeholder="F.eks. 2500" required>
+                    </div>
+                    <div>
+                        <label>Dit Navn</label>
+                        <input type="text" placeholder="Dit fulde navn" required>
+                    </div>
+                    <div>
+                        <label>Telefon</label>
+                        <input type="tel" placeholder="Dit telefonnummer" required>
+                    </div>
+                    <div>
+                        <label>Email</label>
+                        <input type="email" placeholder="Din email" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem;">Anmeld Vare</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- LISTINGS PAGE -->
+    <div id="listings" class="page">
+        <section class="listings-section">
+            <div class="listings-header">
+                <h2 class="section-title" style="margin: 0;">Varer til Salg</h2>
+                <div class="filter-bar">
+                    <button class="filter-btn active" onclick="filterListings('Alle')">Alle</button>
+                    <button class="filter-btn" onclick="filterListings('Elektronik')">Elektronik</button>
+                    <button class="filter-btn" onclick="filterListings('Møbler')">Møbler</button>
+                    <button class="filter-btn" onclick="filterListings('Cykler')">Cykler</button>
+                    <button class="filter-btn" onclick="filterListings('Sport & Fitness')">Sport</button>
+                </div>
+            </div>
+            <div id="listings-grid" class="listings-grid"></div>
+        </section>
+    </div>
+
+    <!-- HOW IT WORKS PAGE -->
+    <div id="how" class="page">
+        <section class="how-it-works">
+            <div class="how-it-works-content">
+                <h2 class="section-title">Sådan Virker Solgt.</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Anmeld Din Vare</h3>
+                        <p>Du anmelder hvad du gerne vil sælge. Vi skriver en god annonce ud på siden. Du sætter den pris du gerne vil have.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Vi Finder En Køber</h3>
+                        <p>Solgt. håndterer hele køberprocessen. Vi modtager betalingen og sørger for at varens er i orden.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Du Får Pengene</h3>
+                        <p>Når køber er tilfreds og pengene er på vej ind, udbetaler vi dine penge minus en lille kommission (20-40%).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CALCULATOR PAGE -->
+    <div id="calculator" class="page">
+        <section class="pricing-calculator">
+            <div style="max-width: 1400px; margin: 0 auto;">
+                <h2 class="section-title">Prisberegner</h2>
+                <p style="text-align: center; color: #555; max-width: 600px; margin: 0 auto 2rem;">Indtast hvad du gerne vil have for din vare, så viser vi hvad du reelt får udbetalt.</p>
+                <div class="calculator">
+                    <div class="calc-input">
+                        <label>Din Ønskede Pris (DKK)</label>
+                        <input type="number" id="priceInput" placeholder="0" onInput="calculatePayout()">
+                    </div>
+                    <div class="calc-input">
+                        <label>Kommissionsrate (%)</label>
+                        <select id="commissionSelect" onchange="calculatePayout()" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;">
+                            <option value="20">20% (hurtig salg)</option>
+                            <option value="30" selected>30% (standard)</option>
+                            <option value="40">40% (premium håndtering)</option>
+                        </select>
+                    </div>
+                    <div class="calc-result">
+                        <div class="calc-label">Du får udbetalt</div>
+                        <div class="calc-value" id="payoutValue">0 kr.</div>
+                        <div class="commission-info">
+                            Kommission: <strong id="commissionValue">0 kr.</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page">
+        <section class="contact-section">
+            <div style="max-width: 1400px; margin: 0 auto;">
+                <h2 class="section-title">Kontakt Os</h2>
+                <div class="contact-content">
+                    <h3>Spørgsmål?</h3>
+                    <form class="contact-form" onsubmit="event.preventDefault(); alert('Tak for din besked! Vi vender tilbage snarest.');">
+                        <input type="text" placeholder="Dit navn" required>
+                        <input type="email" placeholder="Din email" required>
+                        <input type="text" placeholder="Emne" required>
+                        <textarea placeholder="Din besked..." required></textarea>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Besked</button>
+                    </form>
+                    <p style="margin-top: 2rem; color: #555;">
+                        <strong>Email:</strong> hej@solgt.dk<br>
+                        <strong>Telefon:</strong> 40 40 40 40<br>
+                        <strong>Åbningstid:</strong> Mandag-Fredag 9:00-17:00
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div style="max-width: 1400px; margin: 0 auto;">
+            <div class="footer-links">
+                <a href="#">Om Os</a>
+                <a href="#">Betingelser</a>
+                <a href="#">Privatlivspolitik</a>
+                <a href="#">FAQ</a>
+                <a href="#">Blog</a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Solgt. ApS. Alt kan sælges, intet kan købes tilbage.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const listings = [
+            {
+                id: 1,
+                title: "PS5 Console med 2 Controllers",
+                category: "Elektronik",
+                price: 3500,
+                emoji: "🎮",
+                location: "København",
+                date: "i dag",
+                description: "Næsten som ny. Købt i 2023, brugt meget få gange. Alle originalemballage og kabler. To controllers, en i hvid og en i sort."
+            },
+            {
+                id: 2,
+                title: "Grå Stof Sofa, 2,5 pers.",
+                category: "Møbler",
+                price: 2800,
+                emoji: "🛋️",
+                location: "Aarhus",
+                date: "i går",
+                description: "Elegant og komfortabel sofa fra BOkoncept. Minimal slitage. Aftagelse og vaskebare covers. Sælges da vi skal have ny."
+            },
+            {
+                id: 3,
+                title: "Trek Madone Cykel, 54 cm",
+                category: "Cykler",
+                price: 4200,
+                emoji: "🚴",
+                location: "Odense",
+                date: "2 dage siden",
+                description: "Carbon racingcykel fra 2021. Shimano 105 gruppo. Næsten ikke brugt. Perfekt til både træning og løbeture."
+            },
+            {
+                id: 4,
+                title: "iPhone 14 Pro, Deep Purple",
+                category: "Elektronik",
+                price: 5500,
+                emoji: "📱",
+                location: "København",
+                date: "2 dage siden",
+                description: "256GB variant. Som ny - aldrig faldet. Alle originale kabler og æske. AppleCare+ til november 2025."
+            },
+            {
+                id: 5,
+                title: "Eksercisecykel - Peloton",
+                category: "Sport & Fitness",
+                price: 6000,
+                emoji: "🚴",
+                location: "Randers",
+                date: "3 dage siden",
+                description: "Brugt i 8 måneder. Alle sensorer fungerer. Skærm er glitch-fri. Ekstra pedaler og cykelsko følger med."
+            },
+            {
+                id: 6,
+                title: "LEGO Star Wars Ultimate Millennium Falcon",
+                category: "Elektronik",
+                price: 1200,
+                emoji: "🎮",
+                location: "Aalborg",
+                date: "3 dage siden",
+                description: "Kasse åbnet men ikke samlet. Alle brikker og manualer intakte. En af de dyrere samlinger."
+            },
+            {
+                id: 7,
+                title: "Indigo Jeans Collection, Str. M-L",
+                category: "Tøj & Sko",
+                price: 800,
+                emoji: "👕",
+                location: "København",
+                date: "4 dage siden",
+                description: "Lot af 6 par jeans fra forskellige brands. Stort set ubrugt. Inkluderer Levi's 501, Acne Studios, Ganni."
+            },
+            {
+                id: 8,
+                title: "Makita Boremaskine Pro Kit",
+                category: "Elektronik",
+                price: 950,
+                emoji: "🔧",
+                location: "Silkeborg",
+                date: "4 dage siden",
+                description: "Værktøjssæt med batteri, oplader og værkastøj. Brugt til mindre projekt. Alle dele virker perfekt."
+            },
+            {
+                id: 9,
+                title: "Antik Bog Samling - Dansk Litteratur",
+                category: "Bøger & Uddannelse",
+                price: 600,
+                emoji: "📚",
+                location: "Vejle",
+                date: "5 dage siden",
+                description: "35 bøger fra 1950-1980. H.C. Andersen, Johannes V. Jensen og mere. God stand for alderen."
+            },
+            {
+                id: 10,
+                title: "Mountainbike - Scott Spark",
+                category: "Cykler",
+                price: 3800,
+                emoji: "🚴",
+                location: "Viborg",
+                date: "5 dage siden",
+                description: "26\" hjul. Full suspension. Købt 2020, ikke meget kørt. Serviced i sidste år. Klar til eventyr!"
+            }
+        ];
+
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageName).classList.add('active');
+            window.scrollTo(0, 0);
+            
+            if (pageName === 'listings') {
+                renderListings(listings);
+            } else if (pageName === 'home') {
+                renderHomeListings(listings.slice(0, 6));
+            }
+        }
+
+        function renderListings(items) {
+            const grid = document.getElementById('listings-grid');
+            grid.innerHTML = items.map(item => `
+                <div class="listing-card">
+                    <div class="listing-image">${item.emoji}</div>
+                    <div class="listing-content">
+                        <div class="listing-category">${item.category}</div>
+                        <div class="listing-title">${item.title}</div>
+                        <div class="listing-price">${item.price.toLocaleString('da-DK')} kr.</div>
+                        <div class="listing-meta">
+                            <span>${item.location}</span>
+                            <span>${item.date}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderHomeListings(items) {
+            const grid = document.getElementById('home-listings');
+            grid.innerHTML = items.map(item => `
+                <div class="listing-card">
+                    <div class="listing-image">${item.emoji}</div>
+                    <div class="listing-content">
+                        <div class="listing-category">${item.category}</div>
+                        <div class="listing-title">${item.title}</div>
+                        <div class="listing-price">${item.price.toLocaleString('da-DK')} kr.</div>
+                        <div class="listing-meta">
+                            <span>${item.location}</span>
+                            <span>${item.date}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterListings(category) {
+            let filtered = listings;
+            if (category !== 'Alle') {
+                filtered = listings.filter(l => l.category === category);
+            }
+            renderListings(filtered);
+        }
+
+        function calculatePayout() {
+            const price = parseFloat(document.getElementById('priceInput').value) || 0;
+            const commission = parseFloat(document.getElementById('commissionSelect').value) || 30;
+            const commissionAmount = (price * commission) / 100;
+            const payout = price - commissionAmount;
+
+            document.getElementById('payoutValue').textContent = payout.toLocaleString('da-DK', {
+                style: 'currency',
+                currency: 'DKK',
+                minimumFractionDigits: 0
+            }).replace('kr.', 'kr.');
+            document.getElementById('commissionValue').textContent = commissionAmount.toLocaleString('da-DK', {
+                style: 'currency',
+                currency: 'DKK',
+                minimumFractionDigits: 0
+            }).replace('kr.', 'kr.');
+        }
+
+        renderHomeListings(listings.slice(0, 6));
+    </script>
+</body>
+</html>
